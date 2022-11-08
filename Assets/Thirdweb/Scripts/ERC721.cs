@@ -23,7 +23,7 @@ namespace Thirdweb
 
         public async Task<NFT> Get(string tokenId)
         {
-            return await Bridge.InvokeRoute<NFT>(getRoute("get"), new string[] { tokenId });
+            return await Bridge.InvokeRoute<NFT>(getRoute("get"), Utils.ToJsonStringArray(tokenId));
         }
 
         public async Task<NFT[]> GetAll()
@@ -38,12 +38,12 @@ namespace Thirdweb
 
         public async Task<NFT[]> GetOwned(string address)
         {
-            return await Bridge.InvokeRoute<NFT[]>(getRoute("getOwned"), new string[] { address });
+            return await Bridge.InvokeRoute<NFT[]>(getRoute("getOwned"), Utils.ToJsonStringArray(address));
         }
 
         public async Task<string> OwnerOf(string tokenId)
         {
-            return await Bridge.InvokeRoute<string>(getRoute("ownerOf"), new string[] { tokenId });
+            return await Bridge.InvokeRoute<string>(getRoute("ownerOf"), Utils.ToJsonStringArray(tokenId));
         }
 
         public async Task<string> Balance()
@@ -51,14 +51,14 @@ namespace Thirdweb
             return await Bridge.InvokeRoute<string>(getRoute("balance"), new string[] { });
         }
 
-        public async Task<string> BalancOf(string address)
+        public async Task<string> BalanceOf(string address)
         {
-            return await Bridge.InvokeRoute<string>(getRoute("balanceOf"), new string[] { address });
+            return await Bridge.InvokeRoute<string>(getRoute("balanceOf"), Utils.ToJsonStringArray(address));
         }
 
         public async Task<string> IsApprovedForAll(string address, string approvedContract)
         {
-            return await Bridge.InvokeRoute<string>(getRoute("isApproved"), new string[] { address, approvedContract });
+            return await Bridge.InvokeRoute<string>(getRoute("isApproved"), Utils.ToJsonStringArray(address, approvedContract));
         }
 
         public async Task<int> TotalClaimedSupply()
@@ -75,27 +75,27 @@ namespace Thirdweb
 
         public async Task<TransactionResult> SetApprovalForAll(string contractToApprove, bool approved)
         {
-            return await Bridge.InvokeRoute<TransactionResult>(getRoute("isApproved"), new string[] { contractToApprove, approved.ToString() });
+            return await Bridge.InvokeRoute<TransactionResult>(getRoute("isApproved"), Utils.ToJsonStringArray(contractToApprove, approved));
         }
 
         public async Task<TransactionResult> Transfer(string to, string tokenId)
         {
-            return await Bridge.InvokeRoute<TransactionResult>(getRoute("transfer"), new string[] { to, tokenId });
+            return await Bridge.InvokeRoute<TransactionResult>(getRoute("transfer"), Utils.ToJsonStringArray(to, tokenId));
         }
 
         public async Task<TransactionResult> Burn(string tokenId)
         {
-            return await Bridge.InvokeRoute<TransactionResult>(getRoute("burn"), new string[] { tokenId });
+            return await Bridge.InvokeRoute<TransactionResult>(getRoute("burn"), Utils.ToJsonStringArray(tokenId));
         }
 
         public async Task<TransactionResult[]> Claim(int quantity)
         {
-            return await Bridge.InvokeRoute<TransactionResult[]>(getRoute("claim"), new string[] { quantity.ToString() });
+            return await Bridge.InvokeRoute<TransactionResult[]>(getRoute("claim"), Utils.ToJsonStringArray(quantity));
         }
 
         public async Task<TransactionResult[]> ClaimTo(string address, int quantity)
         {
-            return await Bridge.InvokeRoute<TransactionResult[]>(getRoute("claimTo"), new string[] { address, quantity.ToString() });
+            return await Bridge.InvokeRoute<TransactionResult[]>(getRoute("claimTo"), Utils.ToJsonStringArray(address, quantity));
         }
 
         public async Task<TransactionResult> Mint(NFTMetadata nft)
@@ -106,11 +106,6 @@ namespace Thirdweb
         public async Task<TransactionResult> MintTo(string address, NFTMetadata nft)
         {
             return await Bridge.InvokeRoute<TransactionResult>(getRoute("mintTo"), Utils.ToJsonStringArray(address, nft));
-        }
-
-        public async Task<TransactionResult> GenerateSignature(NFTMetadata nft)
-        {
-            return await Bridge.InvokeRoute<TransactionResult>(getRoute("signature.generate"), Utils.ToJsonStringArray(nft));
         }
 
         /// PRIVATE
