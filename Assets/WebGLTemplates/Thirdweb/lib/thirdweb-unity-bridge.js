@@ -80538,7 +80538,7 @@ if (cid) {
         ],
         faucets: ["https://faucet.mindchain.info/"],
         nativeCurrency: { name: "MIND Coin", symbol: "tMIND", decimals: 18 },
-        infoURL: "https://mindscan.info",
+        infoURL: "https://mindchain.info",
         shortName: "tMIND",
         chainId: 9977,
         networkId: 9977,
@@ -80569,7 +80569,7 @@ if (cid) {
         ],
         faucets: [],
         nativeCurrency: { name: "MIND Coin", symbol: "MIND", decimals: 18 },
-        infoURL: "https://mindscan.info",
+        infoURL: "https://mindchain.info",
         shortName: "MIND",
         chainId: 9996,
         networkId: 9996,
@@ -112485,7 +112485,7 @@ if (cid) {
         ],
         faucets: ["https://faucet.mindchain.info/"],
         nativeCurrency: { name: "MIND Coin", symbol: "tMIND", decimals: 18 },
-        infoURL: "https://mindscan.info",
+        infoURL: "https://mindchain.info",
         shortName: "tMIND",
         chainId: 9977,
         networkId: 9977,
@@ -112516,7 +112516,7 @@ if (cid) {
         ],
         faucets: [],
         nativeCurrency: { name: "MIND Coin", symbol: "MIND", decimals: 18 },
-        infoURL: "https://mindscan.info",
+        infoURL: "https://mindchain.info",
         shortName: "MIND",
         chainId: 9996,
         networkId: 9996,
@@ -225076,21 +225076,27 @@ Code: ${s}`;
       constructor(e) {
         if (
           (super(cT.id, { ...e }),
-          e.advancedOptions &&
+          !(
+            e.paperClientId &&
+            e.paperClientId === "00000000-0000-0000-0000-000000000000"
+          ))
+        ) {
+          if (
+            e.advancedOptions &&
             e.advancedOptions?.recoveryShareManagement === "USER_MANAGED" &&
             ((e.clientId && !this.isClientIdLegacyPaper(e.clientId ?? "")) ||
-              (e.paperClientId &&
-                !this.isClientIdLegacyPaper(e.paperClientId))))
-        )
-          throw new Error(
-            'RecoveryShareManagement option "USER_MANAGED" is not supported with thirdweb client ID'
-          );
-        if (!e.clientId && !e.paperClientId)
-          throw new Error("clientId or paperClientId is required");
-        if (e.paperClientId && !this.isClientIdLegacyPaper(e.paperClientId))
-          throw new Error("paperClientId must be a legacy paper client ID");
-        if (e.clientId && this.isClientIdLegacyPaper(e.clientId))
-          throw new Error("clientId must be a thirdweb client ID");
+              (e.paperClientId && !this.isClientIdLegacyPaper(e.paperClientId)))
+          )
+            throw new Error(
+              'RecoveryShareManagement option "USER_MANAGED" is not supported with thirdweb client ID'
+            );
+          if (!e.clientId && !e.paperClientId)
+            throw new Error("clientId or paperClientId is required");
+          if (e.paperClientId && !this.isClientIdLegacyPaper(e.paperClientId))
+            throw new Error("paperClientId must be a legacy paper client ID");
+          if (e.clientId && this.isClientIdLegacyPaper(e.clientId))
+            throw new Error("clientId must be a thirdweb client ID");
+        }
         (this.paperClientId = e.paperClientId ?? e.clientId),
           (this.chain = e.chain);
       }
@@ -325561,21 +325567,27 @@ Code: ${s}`;
       constructor(e) {
         if (
           (super(N_.id, { ...e }),
-          e.advancedOptions &&
+          !(
+            e.paperClientId &&
+            e.paperClientId === "00000000-0000-0000-0000-000000000000"
+          ))
+        ) {
+          if (
+            e.advancedOptions &&
             e.advancedOptions?.recoveryShareManagement === "USER_MANAGED" &&
             ((e.clientId && !this.isClientIdLegacyPaper(e.clientId ?? "")) ||
-              (e.paperClientId &&
-                !this.isClientIdLegacyPaper(e.paperClientId))))
-        )
-          throw new Error(
-            'RecoveryShareManagement option "USER_MANAGED" is not supported with thirdweb client ID'
-          );
-        if (!e.clientId && !e.paperClientId)
-          throw new Error("clientId or paperClientId is required");
-        if (e.paperClientId && !this.isClientIdLegacyPaper(e.paperClientId))
-          throw new Error("paperClientId must be a legacy paper client ID");
-        if (e.clientId && this.isClientIdLegacyPaper(e.clientId))
-          throw new Error("clientId must be a thirdweb client ID");
+              (e.paperClientId && !this.isClientIdLegacyPaper(e.paperClientId)))
+          )
+            throw new Error(
+              'RecoveryShareManagement option "USER_MANAGED" is not supported with thirdweb client ID'
+            );
+          if (!e.clientId && !e.paperClientId)
+            throw new Error("clientId or paperClientId is required");
+          if (e.paperClientId && !this.isClientIdLegacyPaper(e.paperClientId))
+            throw new Error("paperClientId must be a legacy paper client ID");
+          if (e.clientId && this.isClientIdLegacyPaper(e.clientId))
+            throw new Error("clientId must be a thirdweb client ID");
+        }
         (this.paperClientId = e.paperClientId ?? e.clientId),
           (this.chain = e.chain);
       }
