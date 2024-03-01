@@ -367641,7 +367641,7 @@ Code: ${s}`;
           }
           (globalThis.X_SDK_NAME = "UnitySDK_WebGL"),
             (globalThis.X_SDK_PLATFORM = "unity"),
-            (globalThis.X_SDK_VERSION = "4.7.2"),
+            (globalThis.X_SDK_VERSION = "4.7.3"),
             (globalThis.X_SDK_OS = s?.os ?? "unknown");
         }
         (this.initializedChain = e),
