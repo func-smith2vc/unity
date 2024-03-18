@@ -112498,7 +112498,9 @@ ${t.resources.map((m) => `- ${m}`).join(`
               e
                 ? r.push(
                     a.replace("${THIRDWEB_API_KEY}", e) +
-                      (typeof globalThis < "u" && "APP_BUNDLE_ID" in globalThis
+                      (typeof globalThis < "u" &&
+                      "APP_BUNDLE_ID" in globalThis &&
+                      !!globalThis.APP_BUNDLE_ID
                         ? `/?bundleId=${globalThis.APP_BUNDLE_ID}`
                         : "")
                   )
@@ -160931,7 +160933,9 @@ ${t.resources.map((m) => `- ${m}`).join(`
               e
                 ? r.push(
                     a.replace("${THIRDWEB_API_KEY}", e) +
-                      (typeof globalThis < "u" && "APP_BUNDLE_ID" in globalThis
+                      (typeof globalThis < "u" &&
+                      "APP_BUNDLE_ID" in globalThis &&
+                      !!globalThis.APP_BUNDLE_ID
                         ? `/?bundleId=${globalThis.APP_BUNDLE_ID}`
                         : "")
                   )
@@ -338635,7 +338639,10 @@ await sdk.getEdition("${
         : "node";
     }
     function n4a(n) {
-      return n.supportedChains.reduce((e, t) => ((e[t.chainId] = t), e), {});
+      return n.supportedChains.reduce(
+        (e, t) => (e[t.chainId] || (e[t.chainId] = t), e),
+        {}
+      );
     }
     function Q0e(n, e) {
       if (typeof n == "string" && a4a(n)) return F0e(n, e);
@@ -365712,7 +365719,10 @@ await sdk.getEdition("${
         : "node";
     }
     function DIa(n) {
-      return n.supportedChains.reduce((e, t) => ((e[t.chainId] = t), e), {});
+      return n.supportedChains.reduce(
+        (e, t) => (e[t.chainId] || (e[t.chainId] = t), e),
+        {}
+      );
     }
     function Nse(n, e) {
       if (typeof n == "string" && RIa(n)) return Ese(n, e);
@@ -480977,8 +480987,8 @@ Code: ${s}`;
           super(t);
           let r = {
             walletConnectWalletMetadata: {
-              name: "Thirdweb Smart Wallet",
-              description: "Thirdweb Smart Wallet",
+              name: "thirdweb Smart Account",
+              description: "thirdweb Smart Account",
               url: "https://thirdweb.com",
               icons: ["https://thirdweb.com/favicon.ico"],
             },
@@ -491601,8 +491611,8 @@ Code: ${s}`;
           super(t);
           let r = {
             walletConnectWalletMetadata: {
-              name: "Thirdweb Smart Wallet",
-              description: "Thirdweb Smart Wallet",
+              name: "thirdweb Smart Account",
+              description: "thirdweb Smart Account",
               url: "https://thirdweb.com",
               icons: ["https://thirdweb.com/favicon.ico"],
             },
@@ -494672,7 +494682,7 @@ Code: ${s}`;
           }
           (globalThis.X_SDK_NAME = "UnitySDK_WebGL"),
             (globalThis.X_SDK_PLATFORM = "unity"),
-            (globalThis.X_SDK_VERSION = "4.7.9"),
+            (globalThis.X_SDK_VERSION = "4.7.10"),
             (globalThis.X_SDK_OS = s?.os ?? "unknown");
         }
         this.initializedChain = e;
