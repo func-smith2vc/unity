@@ -446041,7 +446041,7 @@ Code: ${s}`;
           }
           (globalThis.X_SDK_NAME = "UnitySDK_WebGL"),
             (globalThis.X_SDK_PLATFORM = "unity"),
-            (globalThis.X_SDK_VERSION = "4.9.2"),
+            (globalThis.X_SDK_VERSION = "4.10.0"),
             (globalThis.X_SDK_OS = s?.os ?? "unknown");
         }
         this.initializedChain = e;
@@ -446527,6 +446527,11 @@ Code: ${s}`;
           ],
         }).resolveName(e);
         return JSON.stringify({ result: r });
+      }
+      async copyBuffer(e) {
+        navigator.clipboard.writeText(e).catch(function (t) {
+          console.error("Could not copy text: ", t);
+        });
       }
       openPopupWindow() {
         let e = window.open("", void 0, "width=350, height=500");
